@@ -129,3 +129,113 @@
 - variable name cannot have the white space in between.
 - the variable name cannot have special character
 
+***
+## System Defined Variable in Shell Script 
+- To know the system variables enter command 'env' and it will display all the system define variables.
+  
+![system_define_variable](https://github.com/007chiragshah/Linux-Shell-Script/assets/131476637/0b2f70b6-6810-4381-b9b7-fce5408cd172)
+
+- Created and maintained by Linux bash shell itself. This type of variable (with the exception of auto_resume and hist-chars) is defined in 
+  CAPITAL LETTERS. You can configure aspects of the shell by modifying system variables such as PS1, PATH, LANG, HISTSIZE, and DISPLAY, etc.
+- There are several commands available that allow you to list and set environment variables in Linux:
+  1. env – The command allows you to run another program in a custom environment without modifying the current one. When used without an 
+           argument it will print a list of the current environment variables.
+  2. printenv – The command prints all or the specified environment variables.
+  3. set – The command sets or unset shell variables. When used without an argument it will print a list of all variables including 
+           environment and shell variables, and shell functions.
+  4. unset – The command deletes shell and environment variables.
+  5. export – The command sets environment variables.
+- Below are some of the most common environment variables:
+  1. USER - The current logged in user.
+  2. HOME - The home directory of the current user.
+  3. EDITOR - The default file editor to be used. This is the editor that will be used when you type edit in your terminal.
+  4. SHELL - The path of the current user’s shell, such as bash or zsh.
+  5. LOGNAME - The name of the current user.
+  6. PATH - A list of directories to be searched when executing commands. When you run a command the system will search those directories in 
+            this order and use the first found executable.
+  7. LANG - The current locales settings.
+  8. TERM - The current terminal emulation.
+  9. $ - Process ID
+ 10. PPID - Parent Process ID
+ 11. UID - Current User's ID
+ 12. OSTYPE - Shows the type of OS
+ 13. SECOND - It will show how much time taken to run the shell script
+
+***
+## Take Input From User in Shell Script
+- Read Basic Value from User
+  1. One Variable
+     #!/bin/bash
+     read name     # read is the command used to read the value from the user
+     echo "Hello ${name}"
+  2. Two variable
+     #!/bin/bash 
+     read name
+     read age
+     echo "Hello ${name}, and your age is ${age}"
+
+- Read With Prompt Message -- For this we are using -p
+   #!/bin/bash  
+   read -p "please enter your name " name
+   read -p "please enter your age " age
+   echo "Hello ${name}, and your age is ${age}"
+
+- Read Secret Text With Prompt Message -- For this we have used -s
+  #!/bin/bash
+  read -p "please enter your password " -s password
+  echo "your password is ${password}"
+
+- If we forgot to mention the variable name after read then by default it's value will be stored in the $REPLAY variable.
+  example, #!/bin/bash
+           read
+           echo ${REPLAY}
+           Hi my name is $name.
+
+***
+## Command Line Argument in Shell Script
+- Now as till now we are passing the value in the script but if i want to pass the value while running the script.
+- Suppose my script name is test.sh and now i want to pass name and age variable value while running the scrip as ./test.sh chirag 27
+- So how to take that value in the script?
+  - This is called positional arguments, In computer science the value start with the index 0,1,2 and so on..
+  - So when we run the script as: ./test.sh chirag 27 then our as mentioned above the values are as below:
+     0 = ./test.sh
+     1 = chirag
+     2 = 27
+  - Same we can verify by print this in shell script as:
+    echo ${1}
+    echo ${2}
+    echo ${3}
+- Now how to use this positional argument in script?
+  - So as we are defining the values in the script itself instead of that we will stored the positions in the variable and then will give 
+    the values according to that set positions.
+  - Example,
+    name=${1}
+    age=${2}
+    echo "My name is $name and my age is $age"
+  - Now run the script as: ./test.sh chirag 27
+    So our output will be - My name is chirag and my age is 27
+  - Now take note that if your argument has space like if i want to pass my whole name chirag shah then i need to pass the argument as 
+    "chirag shah" if i forgot to mention "" then it will consider it as 2 different arguments and when we run the script as: 
+     ./test.sh chirag shah 27, Our o/p will be  My name is chirag and my age is shah
+  - So do not forgot to use "" which argument has the space in between.
+
+### Special variables
+- There are some special variables are there in positional arguments as below:
+  1. ${0} - will represent the shell script name itself.
+  2. ${#} - will show us the Total number of arguments and it is a good approach for loop concepts.
+  3. ${*} - In order to get all the arguments as double-quoted, we can follow this way
+  4. ${@} - Values of the arguments that are passed in the program. This will be much helpful if we are not sure about the number of 
+            arguments that got passed.
+
+***
+##  Assign a Command's Output to a Variable in Shell Script
+- To assign the output of the command there are 2 ways
+  Var=`pwd`    -- Old way to print output in variable
+  var=$(pwd)   -- Preferred way to print output in variable
+  echo $var
+
+***
+## How to create read only variable in Shell Script
+- To make the variable read only then first define the variable and then make it readonly with readonly command as shown below
+  name="chirag"
+  readonly name
