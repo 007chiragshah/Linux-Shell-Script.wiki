@@ -239,3 +239,214 @@
 - To make the variable read only then first define the variable and then make it readonly with readonly command as shown below
   name="chirag"
   readonly name
+- After that if you change the value it will give you an error.
+- Now if you want to unset the value of any variable there are 2 ways as below:
+  1. name=
+  2. unset name
+
+***
+## How to Convert a String to Upper and Lower Case
+### Convert First Character to Upper Case in Shell Script
+#!/bin/bash
+string="my name is Gaurav"
+echo "${string^}"  # My name is Gaurav
+
+### Convert a String to Upper Case in Shell Script
+#!/bin/bash
+string="my name is Gaurav"
+echo "${string^^}" # MY NAME IS GAURAV
+
+### Convert First Character to Lower Case in Shell Script
+#!/bin/bash
+string="My name is Gaurav"
+echo "${string,}" # my name is Gaurav
+
+### Convert a String to Lower Case in Shell Script
+#!/bin/bash
+string="My name is Gaurav"
+echo "${string,,}" # my name is gaurav
+
+### Get the Length of String in Shell Script
+#!/bin/bash
+string="My name is Gaurav"
+echo "length of string variable is ${#string}"
+
+***
+## Substring from string
+### Get Substring from a String
+syntax
+${string:position}
+
+### example
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string:0}"  # output -> abcgauravabcxyz 
+echo "${string:1}"  # bcgauravabcxyz
+echo "${string:4}"  # auravabcxyz
+
+### Get Last n Character from a String
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string: -3}" # xyz
+
+### Get Substring With Specific Length From String
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string:0:3}"
+echo "${string:3:3}"
+
+### Get Match from Starting in A String
+- Take note that here we need to specify the correct first character as it will by default understand that its starting from a and if we mention the b instead of then it will print the whole string as it will not find b as first character
+
+ 1. #!/bin/bash
+   string="abcgauravabcxyz"
+    echo "${string##a*c}" # from starting, longest match
+ 2. #!/bin/bash
+    string="abcgauravabcxyz"
+    echo "${string#a*c}"  # from starting, shortest match
+
+### Get Shortest Match from the End
+- Take note that here we need to specify the correct last character as it will by default understand that its ending with z and if we mention the y instead of then it will print the whole string as it will not find y as last character
+
+ 1. #!/bin/bash 
+    string="abcgauravabcxyz"
+    echo ${string%b*z}  # from ending, shortest match
+
+ 2. #!/bin/bash
+    string="abcgauravabcxyz"
+    echo "${string%%b*z}" # from ending, longest match 
+
+### Replace First Occurrence of Character in String
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string/abc/xyz}"
+
+### Replace All Occurrence of Character in String
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string//abc/xyz}"
+
+### Remove First Occurrence of Character in String
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string/abc}"
+
+### Remove All Occurrence of Character in String
+#!/bin/bash
+string="abcgauravabcxyz"
+echo "${string//abc}"
+
+***
+## How to Set Default Value of a Variable
+- there are 2 ways to set the default value
+   1. :- = This will set the default value when parameter set with empty string or unset
+   2. -  = This will set the default value only when parameter is unset
+ 
+ 1. :- 
+ - Example,   
+   - with unset variable - name=${name:-World}
+                           echo $name          -- O/p is World
+   - When variable set empty - name=""
+                               name=${name:-World}
+                               echo $name        -- O/P is World
+
+ 2. -
+ - Example,
+   - with unset variable - name=${name-World}
+                           echo $name          -- O/p is World
+   - When variable set empty - name=""
+                               name=${name-World}
+                               echo $name        -- we'll not get any output
+
+***
+## Check is Command line variable passed or not
+- If we need to check that variable is set or not we can do it as below:
+#!/bin/bash
+name="gaurav"   #here we have set the name variable  
+: ${name:?" please set variable values. "}    #: is used to check, it's do nothing just check it value is set script runs further else will 
+                                              #break and out of the script
+echo "i am here."          #run the script and we will get the output- I am here
+
+#now comment the name variable and run the script again then it will gives and error that please set the variable values
+
+- Same we can check for the positional argument as below
+- #!/bin/bash
+  : ${1:?" please set variable values. "} 
+  echo "i am here"
+
+- suppose script name is test.sh run the script as: ./test.sh chirag  then o/p will be i am here
+- if you run the script as: ./test.sh then it will break the script and will give an error please set variable values.
+
+***
+## Arithmetic Operator - How to do arithmetic operator 
+- We can do arithmetic operations in shell script in a serval way (using let command, using expr command ) but we will recommend using 
+  brackets for that.
+- Different ways to compute Arithmetic Operations in Bash
+  1. Using Double Parenthesis
+  2. Using let command
+  3. using expr command
+
+a=5    #setting value of a as 5
+b=4    #setting value of b as 4
+1. Using Double Parenthesis
+ - Addition
+   Sum=$((a+b))  
+   echo "Sum = ${Sum}" # output will be 9
+ 
+ - Subtraction
+   sub=$((a-b))  
+   echo "sub = ${sub}" # output will be 1
+ 
+ - Multiplication
+   mul=$((a*b))  
+   echo "Multiplication = ${mul}"  # output will be 20
+
+ - Division
+   div=$((a/b))  
+   echo "Division = ${div}" # output will be 1
+
+ - Modulo
+   mod=$((a%b))  
+   echo "Modulo = ${mod}"  # output will be one.
+
+ - Exponentiation
+   exp=$((10**2))  
+   echo "Exponent = ${exp}" # output will be 100.
+
+2. Using let command
+
+#!/bin/bash
+ 
+x=10
+y=3
+ 
+let "z = $(( x * y ))"  # multiplication
+echo $z
+let z=$((x*y))
+echo $z
+
+let "z = $(( x / y ))"  # division
+echo $z
+let z=$((x/y))
+echo $z
+
+3. using expr command
+#!/bin/bash
+a=10
+b=3
+
+# there must be spaces before/after the operator
+sum=`expr $a + $b`
+echo $sum
+
+sub=`expr $a - $b`
+echo $sub
+
+mul=`expr $a \* $b`
+echo $mul
+
+div=`expr $a / $b`
+echo $div
+
+***
+## 
