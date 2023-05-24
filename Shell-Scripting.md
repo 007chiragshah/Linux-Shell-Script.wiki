@@ -449,4 +449,212 @@ div=`expr $a / $b`
 echo $div
 
 ***
-## 
+## Functions in Shell script
+- Shell Functions are used to specify the blocks of commands that may be repeatedly invoked at different stages of execution.
+- The main advantages of using unix Shell Functions are to reuse the code and to test the code in a modular way. Means if we are not using 
+  the functions and running the code and if we get any errors then we need to check code line by line 
+- Instead of this if we are using the function in the code for example we divide code in 3 parts Installation, configuration and deploy so 
+  we will make this 3 functions. Now if any error comes in configuration then we know that installation function runs successfully and 
+  deploy function yet not run so we only need to check the configuration function and also we can comment the installation and deploy 
+  function to check only configuration part.
+- The purpose of the function :
+  1. Don't repeat yourself.
+  2. Write once, use many times.
+  3. Reduce the script length.
+  4. A single place to edit and troubleshoot.
+  5. Easier to maintain.
+  6. If you are repeating yourself, use a function.
+  7. Reusable code. 
+  8. Must define before use.
+  9. Has parameters supports.
+ 10. The best practice is to put all the functions on top of the script.
+- There are 3 ways of define the function:
+  1. function function_name () {
+         code,,,
+     }
+  2. function_name () {
+         code,,,
+     }
+  3. function function_name {
+         code,,,
+     }
+- In the code we can use any of them but recommended to use only one type in whole code instead of using all 3 types in single code.
+- Once functions are define we need to call them to execute the code inside the function by simply writing its name.
+- Example,  
+
+  function Installation () {     #defining the function
+       Installation code....
+  }
+  Installation                 #Calling the function  
+- Remember to call function once the function is defined if you call the function before it defined then shell will first go to find if any 
+  function like this on the above its define and if not find any function then will search in built in and if it is not find in built in it 
+  will go into the path and if not find there it will declare an error that there is not command like this.
+- One more thing to remember that if define function in Installation , configuration, deploy this order but if you call functions like 
+  configuration, installation and deploy then the configuration function will execute first. So take care of the order while calling the 
+  function.
+
+### How to Pass Arguments to a Functions
+- We can define a function that will accept parameters while calling the function. These parameters would be represented by $1, $2 and so on
+- Functions can be Recursive.
+- we can get the function name using FUNCNAME variable.
+- Example,
+  function install(){
+    echo "executing ${FUNCNAME} - start"
+    echo "installing ${1}"                         #passing the argument which called with function
+    echo "executing ${FUNCNAME} - end"
+  }
+  install "nginx"                  #Calling function with argument
+
+### How to Create Local Variable in Functions
+- All variables are global by default.
+- Modifying a variable in a function changes it in the whole script. This could lead to issues.
+- To prevent that we need to use local command before declaring the variable inside the function it can only be used within a function.
+- It makes the variable name have a visible scope restricted to that function and its children only.
+- All function variables are local. This is a good programming practice.
+- Example,
+  packageName="nginx"           #global variable
+  function install(){
+     local myname="gaurav"      #defining local variable
+     echo "installing ${1}"
+     packageName="tomcat"        #changing the value of global variable
+  }
+
+  echo "first ${packageName}"     #will print the first value which is nginx at starting
+  echo "myname = ${myname}"       #Local variable can only be used within the function so outside the function it will not give any output
+  install "${packageName}"        #Will install the nginx 
+  echo "second ${packageName}"    #As value is changed it will print tomcat
+
+***
+## What is $? and test command in linux
+### Exit Status
+- Every command returns an exit status (sometimes referred to as a return status or exit code).
+- A successful command returns a 0, while an unsuccessful one returns a non-zero value that usually can be interpreted as an error code.
+- Well-behaved UNIX commands, programs, and utilities return a 0 exit code upon successful completion, though there are some exceptions.
+- When a script ends with an exit that has no parameter, the exit status of the script is the exit status of the last command executed in 
+  the script (previous to the exit).
+- Example,
+  1. echo "Learning-Ocean"
+  O/P - Learning-Ocean
+- Now run, echo $?
+      o/p is 0  #getting exit status is zero means last command executed successfully. 
+   
+   2. asdasd
+   o/p - asdasd: command not found
+- Now run, echo $?
+    o/p - 127 # getting exit status as non zero means last command not executed successfully.
+
+### Test Command
+- A test command is a command that is used to test the validity of a command.
+- It checks whether the command/expression is true or false.
+- It is used to check a number, string and file expression
+- It is used to check the type of file and the permissions related to a file.
+- Test command returns 0 as a successful exit status if the command/expression is true, and returns 1 if the command/expression is false.
+- Test is used by virtually every shell script written. It may not seem that way, because test is not often called directly. test is more 
+  frequently called as [. [ is a symbolic link to test, just to make shell programs more readable. It is also normally a shell builtin.
+- Example,
+  a=5 # assign a value(5) to variable a.
+  test $a -eq 5 # checking that a = 5 or not
+  echo $?
+  o/p is - 0 # in last command our expression is true so its return a successful status means zero.
+- Now check, test $a -eq 4
+  echo $?
+  o/p is - 1 #above express is not true so return non zero (1) exit status
+
+***
+## How to Use If With Command
+- This block will process if the exit status of COMMAND is zero(or a command executed successfully).
+- Syntax,
+  if COMMAND
+  then
+     # if Block
+     # Your code here.
+  fi
+
+### How to Use If With [ (Square brackets)-Integer Comparison
+- We can use IF with the test command.
+- instead of test command, we can use its alias that is [.
+- There are few expression we can use with test
+  1. eq use for equals operations.
+  2. lt is used for less than.
+  3. gt is used for greater then
+  4. le is used for less than or equal.
+  5. ge is used for greater than or equal.
+  6. ne is used for not equal.
+- Examples,
+  1. if [ $number -eq 5 ]
+  2. if [ $number -lt 5 ]
+  3. if [ $number -gt 5 ]
+  4. if [ $number -le 5 ]
+  5. if [ $number -ge 5 ]
+  6. if [ $number -ne 5 ]
+
+### [ vs [[ in Shellscript and String Comparison
+- Difference between [ and [[
+  - [ is the same as the test builtin and works like the test binary (man test)
+  - works about the same as [ in all the other sh-based shells in many UNIX-like environments
+  - only supports a single condition. Multiple tests with the bash && and || operators must be in separate brackets.
+  - Doesn't natively support a 'not' operator. To invert a condition, use a ! outside the first bracket to use the shell's facility for 
+    inverting command return values.
+  - == and != are literal string comparisons
+  - [[ is a bash
+  - is bash-specific, though other shells may have implemented similar constructs. Don't expect it in an old-school UNIX sh.
+  - == and != apply bash pattern matching rules, see "Pattern Matching" in man bash
+  - has a =~ regex match operator
+  - allows the use of parentheses and the !, &&, and || logical operators within the brackets to combine sub-expressions
+
+
+### String Comparison
+- We can compare and check if string is equal or not with == sign 
+- Example,
+  1. if [ "learningocean" == "learningocean" ]   #true
+  2. if [ learningocean == learningocean ]       #true 
+  3. name=learningocean    #defining string in the variable
+     if [ name == learningocean ]      #true
+  4. name=learning ocean            
+     if [ $name == learning ocean ]   #wrong and will get error as ./test.sh: line 2: ocean: command not found
+                                                                   ./test.sh: line 3: [: learning: binary operator expected
+  5. if there is a space in between your strings then need to define string in "" as below
+     name="learning ocean"
+     if [ "$name" == "learning ocean" ]     #True
+  6. name="learning ocean"
+     othername="learning ocean"
+     if [ "${name}" == "${othername}" ]    #true
+  7. name="learning ocean"
+     othername="learning ocean"
+     if [ ${name} == ${othername} ]    #False as we missed the "" in if as we have used in above if statement
+  8. name="learning ocean"
+     othername="learning ocean"
+     if [[ ${name} == ${othername} ]]    #true- to avoid "" in if statement for variable we can use [[ ]]
+
+### String Operation in ShellScript with [[ which is not possible with [
+- if [[ -n ${name} ]]                  # -n mean string length is non zero so below condition will become true.
+- if [[ -z ${name} ]]                  # -z mean string length is zero, so below condition is false.
+- if [[ ${name} == ${othername} ]]     # check two string are equals using ==
+- if [[ ${name} != ${othername} ]]     # check two string are not equals.
+
+- Note we can use [[ in number conditions also
+
+
+### How to Check File is Exist, Directory, Block Device, Character Device
+- Suppose we want to check that file is a regular file or directory, the file have read, write or execute permission then again we have use 
+  test command or ([[ or [) with if condition.
+- file_full_path="/home/kali/abc.txt"
+
+1. if [[ -d $file_full_path ]]     # check file is a directory.
+2. if [[ -b $file_full_path ]]     # -b means file is block device.
+3. if [[ -c $file_full_path ]]     # check, file is a char device.
+4. if [[ -e $file_full_path ]]     # check, file exists.
+5. if [[ -r $file_full_path ]]     # check, file have read permission.
+6. if [[ -w $file_full_path ]]     # check, file have write permission
+7. if [[ -x $file_full_path ]]     # check file have execute permission.
+
+### NOT Operator
+- The NOT logical operator reverses the true/false outcome of the expression that immediately follows.
+- For example, if a file does not exist, then display an error on the screen.
+- Example,
+  name="saurav sharma"
+  othername="gaurav sharma"
+  if [[ ! ${othername} == ${name} ]]
+- The both variables are not equal so it returns false but the not operator '!' make it true hence the if block will be execute.
+
+
