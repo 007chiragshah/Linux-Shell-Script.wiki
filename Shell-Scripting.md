@@ -566,8 +566,8 @@ echo $div
 - Syntax,
   if COMMAND
   then
-     # if Block
-     # Your code here.
+     if Block
+     Your code here.
   fi
 
 ### How to Use If With [ (Square brackets)-Integer Comparison
@@ -657,4 +657,242 @@ echo $div
   if [[ ! ${othername} == ${name} ]]
 - The both variables are not equal so it returns false but the not operator '!' make it true hence the if block will be execute.
 
+### AND operator in Shell script (&&)
+- The second command will only execute if the first command has executed successfully i.e, its exit status is zero. This operator can be 
+  used to check if the first command has been successfully executed. This is one of the most used commands in the command line.
+- syntax
+  - command1 && command2
+  - command2 will execute if command1 has executed successfully. This operator allows us to check the exit status of command1 and it returns 
+    true only and only if all commands execute successfully.
+  - Same way we can use multiple commands with && operator and next command will execute only if previous command has the exit status 0.
 
+### OR operator in Shell script (||)
+- This is logical OR. If one of the operands is true, then the condition becomes true.
+- Syntax:
+  - command1 || command2
+  - command2 will execute only if command1 has failed.
+  - If the previous command is run successfully it will not go further to check next command as OR operator needs only command to run 
+    successfully to return exit status 0.
+  - It returns false only and only if all commands return not zero exit code.
+
+### If-Else In Shellscript 
+- If the specified condition is not true in the if part then the else part will be executed.
+- Syntax:
+  if [ expression ]
+  then
+     statement1
+  else
+     statement2
+  fi
+
+### Nested If-Else In Shell script
+- we can define if-else inside if-else.
+- A nested if-else block can be used when one condition is satisfied then it again checks another condition.
+
+### elif In Shellscript 
+-  To use multiple conditions in one if-else block, then elif keyword is used in shell. If the expression1 is true then it executes 
+   statements 1 and 2, and this process continues. If none of the conditions is true then it processes else part.
+- Syntax:
+   if [ expression1 ]
+   then
+      statement1
+      statement2
+      .
+      .
+   elif [ expression2 ]
+   then
+      statement3
+      statement4
+      .
+      .
+   else
+      statement5
+   fi
+
+### Case in Shell Script
+- You can use multiple if...elif statements to perform a multi way branch. However, this is not always the best solution, especially when 
+  all of the branches depend on the value of a single variable.
+- Shell supports case...esac statement which handles exactly this situation, and it does so more efficiently than repeated if...elif 
+  statements.
+- Syntax:
+  action=${1,,}      #here ,, is used to convert argument string in small characters
+  case ${action} in
+    start)
+        echo "going to start"
+        echo "actionone two"
+        ;;
+  esac 
+
+### Case Statement with Regex
+- Here we can also match the character if user entered the Capital or Small so we can verify it in single line with []
+- Syntax:
+  read -p "enter y or n: " ANSWER
+  case "$ANSWER" in
+    [Yy])                           #here we are matching the characters, as we have asked user to enter y and n but if user entered the 
+                                    #value in Capital instead of even though it should work,. We can use the Pipe also to match other 
+                                    #character like [Yy] | [Yy][Ee][Ss])
+        echo "you answer yes"
+        ;;
+  esac
+
+### Pattern matching with case 
+- Here what can we do is we have asked user to enter y or n but user enters yess, yessss, yeeessss, or no, noo, noooo even though it should 
+  work as only starting character should be y or n. For that we will use *
+  [y]*)                          
+        echo "you enter Yes"
+        ;;
+
+***
+## While Loop in shell script
+- A while loop is a statement that iterates over a block of code till the condition specified is evaluated to true. We can use this 
+  statement or loop in our program when do not know how many times the condition is going to evaluate to false before evaluating to true. 
+- This repeats until the condition becomes false.
+- Syntax:
+  while [[ condition ]]
+  do# statements# commands
+  done
+     OR we can use
+  while [ condition ]
+  do# statements# commands
+  done 
+
+### How to Read a File in Shell script
+- we can read a file with the help of read and while.
+- The return code of read command is zero, unless the end-of-file is encountered.
+- We can read the file in 3 ways
+  1. Standard Input
+     file_path="/etc/passwd"
+     while read line
+     do
+          echo "$line"
+          sleep 0.20
+     done < $file_path
+
+  2. Direct Input
+     cat /etc/passwd | while read line
+     do
+          echo "$line"
+          sleep 0.20
+     done
+ 
+  3. with echo command
+     echo "gaurav \n saurav" | while read line
+     do
+          echo "$line"
+          sleep 0.20
+     done
+
+***
+## Until Loop In Shell script
+- The Until loop is used to iterate over a block of commands until the required condition is false.
+- It is same as while loop but mirror of it
+- Syntax:
+  until [ condition ];
+  do
+     block-of-statements
+  done
+- Here, the flow of the above syntax will be –
+  1. Checks the condition.
+  2. if the condition is false, then executes the statements and goes back to step 1.
+  3. If the condition is true, then the program control moves to the next command in the script.
+
+***
+## For Loop In Shell script
+- The for loop moves through a specified list of values until the list is exhausted.
+- Keywords are for, in, do, done
+- List is a list of variables which are separated by spaces. If list is not mentioned in the for statement, then it takes the positional 
+  parameter value that were passed into the shell.
+- Var name is any variable assumed by the user.
+- Syntax:
+  #!/bin/bash
+  for variableName in item1 item2 item3 item4 item5 item6
+  do
+      echo "${variableName}"
+  done
+- We can also use the file to read lines from the files.
+
+***
+## $@ and $* in ShellScript
+- $@ behaves like $* 
+- The difference is when quoted the "$@" and if there is space in arguments like aman chirag minal so it print word by word but if we do 
+  "$*" and pass the same argument it will consider it whole line and print in the single line.
+
+
+***
+## Break Statement in Shell script
+- It will be valid for all the loops.
+- The break statement is used to terminate the execution of the entire loop, after completing the execution of all of the lines of code up 
+  to the break statement. It then steps down to the code following the end of the loop.
+- We can use it in single loop or multiple loop or a nested loop.
+- Syntax is simple- break;
+- The break command can also be used to exit from a nested loop using this format − break n (Here n specifies the nth enclosing loop to the exit from.)
+- This syntax is used like when you want some value and but you don't know the sequence so you can simply run the loop will check value one 
+  by one and once you got the desired value you will be out of loop.
+- This we can achieve with break statement with the loop
+- Break statement will break the most inner loop means the loop which above the loop in which break statement written.
+- Example,
+  num=100
+  while [[ $num -le 1 ]]
+  do
+      echo $num
+      if [[ $num -eq 5 ]]
+      then 
+          echo "We got our number now leaving the loop"
+          break;
+      fi
+      ((num++))
+  done
+
+***
+## Continue Statement
+- We can use this statement when we want to skip something when the condition is true.
+- The continue statement is similar to the break command, except that it causes the current iteration of the loop to exit, rather than the 
+  entire loop. - continue n (Here n specifies the nth enclosing loop to continue from.)
+- It's syntax is simple- continue;
+- Like with the break statement, an integer argument can be given to the continue command to skip commands from nested loops.
+- Example we will print the number from 1 to 10 but i do not want to print 5 so when number 5 will come i will skip it with contnue
+  num=0
+  while [[ $num -le 11 ]]
+  do
+      ((num++))
+      if [[ $num -eq 5 ]]
+      then 
+          continue;
+      fi
+      echo ${num}
+  done
+
+***
+## Nested Loop in Shell script
+- Nested for loops means loop within loop. They are useful for when you want to repeat something several times for several things.
+- We can use the break or continue statement with nested loops
+- Here we can specify which level of group we want to break or continue by providing any number after statement as by default it will break or continue the most inner loop.
+
+***
+## Select Statement
+- The select loop is an infinite loop that only ends when there’s a keyboard interrupt or a break statement is encountered but that’s not 
+  what makes it unique or interesting.
+- The select statement allows users to choose from multiple options by default and it will prompt the user for an input.
+- You do not have to write any code to accept user input as the select loop is pre-built to handle it.
+- Advantages:
+   - This loop can be used to make menus within your script while keeping the script looping infinitely.
+   - The select loop in shell scripts is that it can be combined with the switch case statements to create really interactive menus or 
+     script pivots.
+
+***
+## Debug Shellscript - Exit from Shellscript when any Command Gives Error
+- We can debug the script by running script as: sh -x script_name.sh
+- Here -x is used to debug the script.
+- Now what we want to set the debug inside the script the we can do as below
+- use the 'set -x' starting of the script.
+- Now it is in debug mode but what happen we got an error in between the code so we where the error is with debug but after error our script 
+  is running the commands below the error line.
+- But we want when we got the error we will be out of script
+- then use 'set -e' starting of the script, by this we will be out of script when we got the error.
+- Now it will debug the whole script but what if only want to debug some block of code then we can do as below
+  set +x           #setting the debug
+   Blocks of code
+  set -x           #closing the debug
+- And if we want to use both then we can mention the set-xe or set -ex at starting of the script.
+
+===========================================================End of Shell Script=============================================================
